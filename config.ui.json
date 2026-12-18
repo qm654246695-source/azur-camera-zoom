@@ -72,6 +72,16 @@
       "max": 100,
       "step": 1,
       "default": 55
+    },
+    {
+      "key": "toggle_key_vk",
+      "type": "integer",
+      "label": "一键启停热键（虚拟键码）",
+      "description": "游戏内按一下切换整个模组启停（关闭=恢复原生 FOV/机位/朝向，再按恢复）。用 Windows 虚拟键码：默认 119 = F8；F7=118，F9=120，F10=121，F6=117；0 = 不启用热键。",
+      "min": 0,
+      "max": 255,
+      "step": 1,
+      "default": 119
     }
   ]
 }

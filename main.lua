@@ -570,6 +570,7 @@ return true
 ]==]
 
 local manager_type, manager, env, state_ready, records, last_report, last_log, last_vc_id, paused_for_other, closeup_reported, vc_field_name
+local hotkey_prev, user_enabled = false, true
 
 local function log_once(ctx, key, message)
   if last_log[key] == message then return end
@@ -927,11 +928,40 @@ function mod.on_start(ctx)
   vc_field_name = nil
   last_vc_id = nil
   paused_for_other = false
+  hotkey_prev = false
+  user_enabled = true
   log_once(ctx, 'init', 'started')
   report(ctx, 'loading', '等待大世界主相机')
 end
 
 function mod.on_tick(ctx, dt)
+  -- 一键启停热键（默认 F8=119）：上升沿取反，关闭=立即恢复原生并停用，再按=重新启用
+  local vk = ctx.setting('toggle_key_vk', 119)
+  if type(vk) ~= 'number' or vk < 0 or vk > 255 then vk = 119 end
+  local pressed = false
+  if vk > 0 and ctx.key_down then
+    local okk, value = pcall(ctx.key_down, vk)
+    pressed = okk and (value == true or value == 1)
+  end
+  if pressed and not hotkey_prev then
+    user_enabled = not user_enabled
+    ctx.log(('hotkey_toggle enabled=%s vk=%d'):format(tostring(user_enabled), vk))
+    if not user_enabled then
+      if state_ready and env then
+        local okp, errp = pcall(raw, ctx.game, env, 'local s=rawget(_G,"__AZURLUA_CAMERA_ZOOM"); if s and s.pause then s.pause() end', '@camera.zoom/hotkey_pause')
+        if not okp then ctx.log('hotkey_pause_failed ' .. tostring(errp)) end
+      end
+      paused_for_other = true
+      report(ctx, 'ready', '已一键关闭（再按热键恢复）')
+    else
+      paused_for_other = false
+      last_report = nil
+      report(ctx, 'loading', '已一键恢复，正在应用…')
+    end
+  end
+  hotkey_prev = pressed
+  if not user_enabled then return end
+
   local ok, err = pcall(apply, ctx)
   if not ok then
     report(ctx, 'loading', 'FOV 模组出错，等待重试（详情看日志）')
