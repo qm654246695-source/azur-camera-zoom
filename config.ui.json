@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "title": "镜头调整（FOV＋机位）",
+  "description": "大世界主相机的视野、机位高度、水平位置。FOV 百分比越小画面越近；高度负值压低、正值抬高；水平偏移正值镜头向右、负值向左。大世界、普通战斗与战斗锁定/跟随镜头（LookAt）保持全套；坐骑（Rider）有独立的视野百分比、机位高度与水平偏移；技能/大招/宠物技能等真正贴近角色的特写镜头会按「特写效果强度」自动收小偏移，FOV 按该镜头原生值温和拉近；停用模组即恢复原值。",
+  "fields": [
+    {
+      "key": "zoom_percent",
+      "type": "integer",
+      "label": "视野百分比（%）",
+      "description": "相对游戏原始 FOV 的百分比，作用于大世界、普通战斗与战斗锁定（LookAt）。85 = 拉近一点，70 = 更近，100 = 不改。",
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "default": 85
+    },
+    {
+      "key": "height_offset_cm",
+      "type": "integer",
+      "label": "机位高度偏移（厘米）",
+      "description": "相对游戏原机位的上下偏移：负值压低镜头、更接近地面，正值抬高，0 为原样。默认 -20。",
+      "min": -100,
+      "max": 100,
+      "step": 5,
+      "default": -20
+    },
+    {
+      "key": "horizontal_shift_cm",
+      "type": "integer",
+      "label": "水平偏移（厘米）",
+      "description": "正值镜头向右移（人物在画面里偏左），负值向左移（人物偏右），0 为原样。默认 0。",
+      "min": -100,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "key": "closeup_strength_percent",
+      "type": "integer",
+      "label": "特写效果强度（%）",
+      "description": "遇到技能/大招/宠物技能等真正拉近角色的特写镜头时，只保留这个百分比的机位高度与水平偏移（默认 20 = 只留两成，如 -32cm→-6.4cm、+55cm→+11cm）；FOV 按该特写原生值温和拉近（默认相当于原生 FOV 的 93%），不硬套大世界的 39°。战斗锁定/跟随的 LookAt 与坐骑 Rider 不吃这一项，保持全套。0 = 特写里不叠偏移，100 = 和大世界一样全套。",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20
+    },
+    {
+      "key": "rider_zoom_percent",
+      "type": "integer",
+      "label": "坐骑视野百分比（%）",
+      "description": "只作用于坐骑/骑乘状态（RiderCameraTacticsManager）的 FOV 百分比，独立于上面的「视野百分比」。同样相对原 60°：62 → 37.2°，100 = 不缩，越小越近。默认 62。",
+      "min": 40,
+      "max": 100,
+      "step": 1,
+      "default": 62
+    },
+    {
+      "key": "rider_height_offset_cm",
+      "type": "integer",
+      "label": "坐骑机位高度偏移（厘米）",
+      "description": "只作用于坐骑/骑乘状态（RiderCameraTacticsManager）的机位高度偏移：负值压低镜头、正值抬高，0 为原样；不填/非法时回落到上面的「机位高度偏移」。默认 -38。",
+      "min": -100,
+      "max": 100,
+      "step": 5,
+      "default": -38
+    },
+    {
+      "key": "rider_horizontal_shift_cm",
+      "type": "integer",
+      "label": "坐骑水平偏移（厘米）",
+      "description": "只作用于坐骑/骑乘状态（RiderCameraTacticsManager）的水平偏移：正值镜头向右移（人物偏左），负值向左移（人物偏右），0 为原样；不填/非法时回落到上面的「水平偏移」。默认 55。",
+      "min": -100,
+      "max": 100,
+      "step": 1,
+      "default": 55
+    }
+  ]
+}
