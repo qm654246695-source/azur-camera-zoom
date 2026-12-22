@@ -12,10 +12,11 @@ local FULL_EFFECT_TACTICS = {
 -- 这些才是会贴近角色的真特写：按“特写效果强度”收小偏移，FOV 相对该镜头原生值温和压一点。
 -- v0.4.4：KiboCatchCameraTacticsManager（星结模式瞄准敌人）不在此名单——实测特写强度>0 时叠加
 -- FOV/偏移会和它的瞄准镜头打架而抖（用户验证强度=0 不抖），整段交还原生相机（走 pause_for_other）。
+-- v0.5.1：UltimateSkillCameraTacticsManager（角色放大招的演出 CG，原生 FOV 约36°）不在此名单——
+-- 它已是演出镜头，叠加特写偏移(-12.6cm/-42×30%、+16.5cm)会把 CG 推歪；整段交还原生相机。
 -- 其余镜头（菜单、加载、未知/外部托管相机）也交给游戏原生。
 local KEEP_ACTIVE_TACTICS = {
   ['Lens.Gameplay.Modules.BigWorld.SkillTimelineCameraTacticsManager'] = true,
-  ['Lens.Gameplay.Modules.BigWorld.UltimateSkillCameraTacticsManager'] = true,
   ['Lens.Gameplay.Modules.BigWorld.PetBreakSkillCameraTacticsManager'] = true,
   ['Lens.Gameplay.Modules.BigWorld.BossBigCourageCameraTacticsManager'] = true,
 }
